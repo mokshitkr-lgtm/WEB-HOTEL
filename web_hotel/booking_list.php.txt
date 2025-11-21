@@ -1,0 +1,44 @@
+<!-- File: booking_list.php -->
+
+<?php include 'db.php'; include 'header.php'; ?>
+
+<div class="card-soft">
+  <div class="section-title"><h3>All Room Bookings</h3></div>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Phone</th>
+          <th>Room Type</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Print</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php
+        $r = $mysqli->query("SELECT id, name, age, gender, phone, room_type, checkin, checkout FROM bookings ORDER BY checkin DESC");
+        while($row = $r->fetch_assoc()){
+          echo '<tr>
+                  <td>'.$row['id'].'</td>
+                  <td>'.htmlspecialchars($row['name']).'</td>
+                  <td>'.htmlspecialchars($row['age']).'</td>
+                  <td>'.htmlspecialchars($row['gender']).'</td>
+                  <td>'.htmlspecialchars($row['phone']).'</td>
+                  <td>'.htmlspecialchars($row['room_type']).'</td>
+                  <td>'.$row['checkin'].'</td>
+                  <td>'.$row['checkout'].'</td>
+                  <td><a class="btn btn-sm btn-outline-primary" target="_blank" href="booking_receipt.php?id='.$row['id'].'">Print</a></td>
+                </tr>';
+        }
+        ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<?php include 'footer.php'; ?>
